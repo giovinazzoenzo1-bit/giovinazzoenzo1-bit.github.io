@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ovyra : Créatures &amp; Œufs</title>
+<meta name="description" content="Fais éclore ton œuf, découvre ta créature et fais-la évoluer ! Ovyra sur Android et iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ovyra">
+<meta property="og:title" content="Ovyra : Créatures &amp; Œufs">
+<meta property="og:description" content="Fais éclore ton œuf, découvre ta créature et fais-la évoluer !">
+<meta property="og:url" content="https://giovinazzoenzo1-bit.github.io/jouer/">
+<meta property="og:image" content="https://giovinazzoenzo1-bit.github.io/jouer/partage.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1a14">
+<link rel="icon" href="icone.jpg">
+<link rel="apple-touch-icon" href="icone.jpg">
+<link rel="preconnect" href="https://otvdudumzgefssojmmii.supabase.co">
+<script>
+/* LIEN UNIQUE OVYRA (bios TikTok / Instagram / YouTube) : chaque téléphone part vers SON store.
+   Android → Google Play (fiche personnalisée « reseaux » + source UTM) · iPhone → App Store · ordinateur → boutons.
+   ?s=tiktok|instagram|youtube = source (sinon devinée) · ?m= support (bio par défaut) · ?c= campagne (facultatif).
+
+   ⚠️ LE JOUR OÙ L'APP STORE S'OUVRE EN FRANCE / UE (vérification DSA d'Apple) : passer IPHONE_EUROPE_OUVERT à true.
+   Tant qu'il vaut false, un iPhone réglé sur un fuseau de l'UE voit « Bientôt sur iPhone » + la liste « Préviens-moi »
+   (l'App Store lui afficherait « app indisponible dans votre pays ») ; un iPhone hors UE part directement sur l'App Store. */
+var IPHONE_EUROPE_OUVERT = false;
+var APPLE_PT = ''; /* jeton fournisseur des liens de campagne App Store Connect (facultatif) : active le suivi ct= côté Apple */
+
+var OVYRA = (function () {
+  var PAQUET = 'com.ovyragame.app';
+  var APPLE = 'https://apps.apple.com/app/ovyra/id6839253724';
+  /* Fuseaux des 27 pays de l'UE + outre-mer français (même App Store que la France) */
+  var UE = ['Europe/Paris', 'Europe/Brussels', 'Europe/Luxembourg', 'Europe/Berlin', 'Europe/Busingen', 'Europe/Madrid',
+    'Atlantic/Canary', 'Africa/Ceuta', 'Europe/Rome', 'Europe/Amsterdam', 'Europe/Vienna', 'Europe/Lisbon',
+    'Atlantic/Madeira', 'Atlantic/Azores', 'Europe/Dublin', 'Europe/Athens', 'Europe/Helsinki', 'Europe/Mariehamn',
+    'Europe/Stockholm', 'Europe/Copenhagen', 'Europe/Warsaw', 'Europe/Prague', 'Europe/Bratislava', 'Europe/Budapest',
+    'Europe/Ljubljana', 'Europe/Zagreb', 'Europe/Bucharest', 'Europe/Sofia', 'Europe/Vilnius', 'Europe/Riga',
+    'Europe/Tallinn', 'Europe/Malta', 'Asia/Nicosia', 'Asia/Famagusta', 'Europe/Nicosia',
+    'America/Guadeloupe', 'America/Martinique', 'America/Cayenne', 'America/St_Barthelemy', 'America/Marigot',
+    'America/Miquelon', 'Indian/Reunion', 'Indian/Mayotte', 'Pacific/Tahiti', 'Pacific/Marquesas', 'Pacific/Gambier',
+    'Pacific/Noumea', 'Pacific/Wallis'];
+  var q = new URLSearchParams(location.search);
+  var ua = navigator.userAgent || '';
+  var propre = function (v) { return (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30); };
+  var source = propre(q.get('s'));
+  var support = propre(q.get('m'));
+  var campagne = propre(q.get('c'));
+  if (!source) {
+    var r = document.referrer || '';
+    source = /Instagram/i.test(ua) || /instagram\./i.test(r) ? 'instagram'
+      : /musical_ly|Bytedance|TikTok/i.test(ua) || /tiktok\./i.test(r) ? 'tiktok'
+      : /FBAN|FBAV|FB_IAB/i.test(ua) || /facebook\./i.test(r) ? 'facebook'
+      : /Snapchat/i.test(ua) ? 'snapchat'
+      : /youtube\.|youtu\.be/i.test(r) ? 'youtube'
+      : 'direct';
+    support = support || 'lien';
+  }
+  support = support || 'bio';
+  var suivi = 'utm_source=' + source + '&utm_medium=' + support + (campagne ? '&utm_campaign=' + campagne : '');
+  var play = 'https://play.google.com/store/apps/details?id=' + PAQUET + (source === 'site' ? '' : '&listing=reseaux')
+    + '&referrer=' + encodeURIComponent(suivi);
+  var apple = APPLE_PT ? APPLE + '?pt=' + APPLE_PT + '&ct=' + source + (campagne ? '-' + campagne : '') + '&mt=8' : APPLE;
+  var android = /Android/i.test(ua);
+  var ios = !android && (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  var fuseau = '';
+  try { fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var iphoneDispo = IPHONE_EUROPE_OUVERT || UE.indexOf(fuseau) < 0;
+  var cible = android ? play : (ios && iphoneDispo ? apple : '');
+  /* PAS de redirection ici : lancée pendant la lecture de la page, elle arrête le navigateur avant le <body> (mesuré :
+     page vide au retour du store, sans bouton de secours). Elle part à la fin du <body>, une fois l'écran construit. */
+  return { play: play, apple: apple, android: android, ios: ios, iphoneDispo: iphoneDispo, cible: cible, source: source };
+})();
+</script>
+<style>
+  :root { --fond: #0f1a14; --texte: #f1ead8; --doux: #b9ab90; --or: #f2c14e; --carte: #17241c; --bord: #2c3d31; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; background: radial-gradient(ellipse at top, #1d3326 0%, var(--fond) 65%); color: var(--texte);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex; align-items: center; justify-content: center; }
+  main { width: 100%; max-width: 420px; padding: 32px 22px calc(26px + env(safe-area-inset-bottom)); text-align: center; }
+  .icone { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 30px rgba(0,0,0,.45), 0 0 0 1px var(--bord); }
+  h1 { font-size: 2.3rem; margin: 12px 0 0; color: var(--or); letter-spacing: .04em; text-shadow: 0 0 24px rgba(242,193,78,.35); }
+  .accroche { font-size: 1.05rem; margin: 6px 0 22px; }
+  .etat { color: var(--doux); font-size: .95rem; margin: 0 0 12px; }
+  .etat:empty { display: none; }
+  .bouton { display: block; width: 100%; padding: 16px; margin: 10px 0; border: 0; border-radius: 14px; background: var(--or);
+    color: #1b1408; font-family: inherit; font-weight: 800; font-size: 1.08rem; line-height: 1.3; text-decoration: none; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(242,193,78,.25); }
+  .bouton.second { background: var(--carte); color: var(--texte); border: 1px solid var(--or); box-shadow: none; }
+  .bouton:disabled { opacity: .6; cursor: default; }
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 20px 18px; margin: 12px 0; }
+  .carte strong.titre { display: block; font-size: 1.25rem; color: var(--or); margin-bottom: 6px; }
+  .carte p { margin: 6px 0; }
+  .carte form { margin: 14px 0 0; }
+  .carte input[type=email] { width: 100%; padding: 15px 14px; border-radius: 12px; border: 1px solid var(--bord);
+    background: #0b130e; color: var(--texte); font-size: 1.05rem; font-family: inherit; text-align: center; }
+  .carte input[type=email]::placeholder { color: #6f7f72; }
+  .carte input[type=email]:focus { outline: 2px solid var(--or); border-color: var(--or); }
+  .piege { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .msg { margin: 6px 0 0; font-size: .95rem; color: #ff9b85; }
+  .msg:empty { display: none; }
+  .mention { font-size: .8rem; color: var(--doux); margin-top: 10px !important; }
+  .ok { color: #8fe0a8 !important; font-size: 1.25rem; }
+  .petit { font-size: .9rem; color: var(--doux); margin-top: 14px; }
+  a { color: var(--or); }
+  footer { margin-top: 24px; font-size: .85rem; color: var(--doux); }
+</style>
+</head>
+<body>
+<main>
+  <img class="icone" src="icone.jpg" width="96" height="96" alt="">
+  <h1>Ovyra</h1>
+  <p class="accroche">Fais éclore ton œuf, découvre ta créature et fais-la évoluer !</p>
+  <p class="etat" id="etat"></p>
+  <div id="zone">
+    <a class="bouton" href="https://play.google.com/store/apps/details?id=com.ovyragame.app&amp;listing=reseaux">Télécharger sur Google Play</a>
+    <a class="bouton second" href="https://apps.apple.com/app/ovyra/id6839253724">Télécharger sur l'App Store</a>
+  </div>
+  <footer><a href="../confidentialite/">Confidentialité</a> · <a href="mailto:ovyra.game@gmail.com">Contact</a></footer>
+</main>
+<script>
+(function () {
+  var o = window.OVYRA; if (!o) return;
+  /* Liste « Préviens-moi » (Supabase, projet « ovyra », Paris). Clé PUBLIQUE, faite pour être dans une page : elle ne
+     permet que d'appeler inscrire_iphone() et nb_inscrits_iphone() ; personne ne peut lire les adresses depuis Internet. */
+  var SUPA = 'https://otvdudumzgefssojmmii.supabase.co';
+  var CLE = 'sb_publishable_tXhgbn7yoD_vogvzb18WqQ_RZO-VmIH';
+  var zone = document.getElementById('zone'), etat = document.getElementById('etat');
+  zone.textContent = '';
+  function el(tag, classe, texte) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texte) e.textContent = texte;
+    return e;
+  }
+  function bouton(texte, url, second) {
+    var a = el('a', 'bouton' + (second ? ' second' : ''), texte); a.href = url; zone.appendChild(a);
+  }
+  function lien(texte, url) { var a = el('a', null, texte); a.href = url; return a; }
+  function memoire(v) { try { if (v) localStorage.setItem('ovyra_previens_moi', '1'); return localStorage.getItem('ovyra_previens_moi') === '1'; } catch (e) { return false; } }
+
+  function merci(carte, deja) {
+    carte.textContent = '';
+    carte.appendChild(el('strong', 'titre ok', deja ? '✅ Tu es déjà sur la liste' : '✅ C’est noté !'));
+    carte.appendChild(el('p', null, 'Tu recevras un seul e-mail : le jour de la sortie d’Ovyra sur iPhone.'));
+    carte.appendChild(el('p', null, 'En attendant, abonne-toi au compte pour ne rien rater 🔔'));
+  }
+
+  function previensMoi() {
+    var carte = el('div', 'carte');
+    zone.appendChild(carte);
+    if (memoire()) { merci(carte, true); return; }
+    carte.appendChild(el('strong', 'titre', '🍎 Bientôt sur iPhone !'));
+    carte.appendChild(el('p', null, 'Ovyra n’est pas encore sorti sur l’App Store chez toi.'));
+    carte.appendChild(el('p', null, 'Laisse ton e-mail : on te prévient le jour de la sortie.'));
+    var f = el('form');
+    var champ = el('input');
+    champ.type = 'email'; champ.name = 'email'; champ.required = true; champ.maxLength = 254;
+    champ.autocomplete = 'email'; champ.inputMode = 'email'; champ.placeholder = 'ton@email.fr';
+    champ.setAttribute('autocapitalize', 'off'); champ.setAttribute('aria-label', 'Ton adresse e-mail');
+    var piege = el('input', 'piege');
+    piege.type = 'text'; piege.name = 'zz_champ'; piege.tabIndex = -1; piege.autocomplete = 'off';
+    piege.setAttribute('aria-hidden', 'true');
+    var envoyer = el('button', 'bouton', '🔔 Préviens-moi');
+    envoyer.type = 'submit';
+    var msg = el('p', 'msg');
+    f.appendChild(champ); f.appendChild(piege); f.appendChild(envoyer); f.appendChild(msg);
+    carte.appendChild(f);
+    var mention = el('p', 'mention', 'Un seul e-mail, le jour de la sortie. Ton adresse ne sert à rien d’autre et elle est effacée juste après. ');
+    mention.appendChild(lien('Confidentialité', '../confidentialite/#prevenir'));
+    carte.appendChild(mention);
+
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      msg.textContent = '';
+      var email = champ.value.trim().toLowerCase();
+      if (email.length < 6 || email.length > 254 || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) {
+        msg.textContent = 'Vérifie ton adresse e-mail 🙂'; champ.focus(); return;
+      }
+      if (piege.value) { merci(carte); return; }   /* robot : on fait semblant */
+      envoyer.disabled = true; envoyer.textContent = 'Envoi…';
+      var stop = typeof AbortController === 'function' ? new AbortController() : null;
+      var minuteur = setTimeout(function () { if (stop) stop.abort(); }, 12000);
+      fetch(SUPA + '/rest/v1/rpc/inscrire_iphone', {
+        method: 'POST',
+        headers: { 'apikey': CLE, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_email: email, p_source: o.source }),
+        signal: stop ? stop.signal : undefined
+      }).then(function (r) {
+        clearTimeout(minuteur);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        memoire(true); merci(carte);
+      }).catch(function () {
+        clearTimeout(minuteur);
+        envoyer.disabled = false; envoyer.textContent = '🔔 Préviens-moi';
+        msg.textContent = 'Oups, ça n’a pas marché. Réessaie dans un instant.';
+      });
+    });
+  }
+
+  if (o.android) {
+    etat.textContent = 'Ouverture de Google Play…';
+    bouton('Télécharger sur Google Play', o.play);
+  } else if (o.ios && o.iphoneDispo) {
+    etat.textContent = 'Ouverture de l’App Store…';
+    bouton('Télécharger sur l’App Store', o.apple);
+  } else if (o.ios) {
+    previensMoi();
+    var p = el('p', 'petit'); p.appendChild(lien('Tu n’es pas en Europe ? Ouvre l’App Store', o.apple)); zone.appendChild(p);
+  } else {
+    bouton('Télécharger sur Google Play', o.play);
+    if (o.iphoneDispo) bouton('Télécharger sur l’App Store', o.apple, true);
+    else previensMoi();
+  }
+  if (o.cible) {
+    var parti = false;
+    var partir = function () { if (parti) return; parti = true; try { location.replace(o.cible); } catch (e) {} };
+    if (document.readyState === 'complete') partir();
+    else { window.addEventListener('load', partir); setTimeout(partir, 400); }   /* icône chargée, ou 0,4 s au plus */
+    setTimeout(function () { etat.textContent = 'Rien ne s’ouvre ? Touche le bouton :'; }, 2500);
+  }
+})();
+</script>
+</body>
+</html>
